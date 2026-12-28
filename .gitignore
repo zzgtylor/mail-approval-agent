@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+*.gguf
+*.sqlite*
+data/
+*.db
+*.log
+.coverage*
+.pytest_cache/
+.env
+.env.*
+.DS_Store

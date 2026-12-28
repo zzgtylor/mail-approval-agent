@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>培训邮件 · 审批回归报告</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f6f7f5;color:#152e29;font:17px/1.5 "Helvetica Neue","PingFang SC",sans-serif}
+main{max-width:1130px;margin:auto;padding:36px 28px}header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:20px}
+h1{margin:0;font-size:32px;letter-spacing:-1px}header span{font-size:16px;color:#58716a}section{align-items:stretch;margin:26px 0}
+article{flex:1;border-radius:15px;border:1px solid #cfddd7;background:white;padding:20px 23px}b{font-size:21px}strong{float:right;font-size:30px;line-height:1;color:#b54e32}
+article:last-child strong,.yes{color:#08745b}p{margin:14px 0 0;line-height:1.7}.no{color:#ac432e}mark{background:#fbe8ad;color:inherit;padding:1px 3px;border-radius:3px}
+div{background:#fff;border:1px solid #d5dfd9;border-radius:15px;overflow:auto}table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:14px 22px;text-align:center}td:first-child,th:first-child{text-align:left}th{background:#e9efeb;font-size:16px;color:#476059}td{border-top:1px solid #e0e7e4}
+footer{margin-top:19px;font-size:15px;color:#53685e}code{font-family:Menlo,monospace;font-size:15px}@media(max-width:760px){section,header{display:block}article{margin:15px 0}main{padding:15px}}
+</style><main>
+<header><h1>培训邮件 · 审批回归报告</h1><span>LangSmith SDK &nbsp; / &nbsp; 本地评估</span></header>
+<section>{% for rows,tag in [(old,"V1　指定旧通知"),(new,"V2　取最新版本")] %}
+<article><strong>{{rows|selectattr('passed')|list|length}} / {{rows|length}}</strong><b>{{tag}}</b>
+<p>{{rows[0].actual.body|default("起草失败")}}</p></article>{% endfor %}</section>
+<div><table><thead><tr><th>审批路径</th><th>V1 检查</th><th>V2 检查</th><th>V2 发送节点次数</th><th>V2 发件箱记录</th></tr></thead>
+<tbody>{% for a,b in pairs %}<tr><td>{{b.name}}</td>
+{% for r in [a,b] %}<td class="{{'yes' if r.passed else 'no'}}">{{'通过' if r.passed else ('时间或地点有误' if r.actual.date_ok is false else '未通过')}}</td>{% endfor %}
+<td>{{b.actual.send_runs|default("未知")}}</td><td>{{b.actual.sent_count|default("未知")}}</td></tr>{% endfor %}</tbody></table></div>
+<footer>核对星期、时间、会议室、审批终态及发件箱记录。每个案例只运行一次。<code>upload_results=False</code></footer>
+</main></html>

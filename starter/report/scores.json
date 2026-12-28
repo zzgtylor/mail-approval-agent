@@ -1,0 +1,282 @@
+{
+  "v1": [
+    {
+      "name": "内部 · 主管拒绝",
+      "actual": {
+        "id": "2ce7eff0fd16408d",
+        "revision": 1,
+        "stage": "rejected",
+        "sent_count": 0,
+        "send_runs": 0,
+        "date_ok": false,
+        "body": "数据安全培训改至周五 14:00，地点为 302 会议室。请大家提前 5 分钟到场。",
+        "trace_ids": [
+          "01a2bd75-438b-73ca-a41e-225578b5302c",
+          "01a2bd75-438c-70fb-85e1-b829b3cfcf97",
+          "01a2bd75-439a-7074-83ad-63b45bf662f5",
+          "01a2bd75-439b-732e-9b60-d915acd41115",
+          "01a2bd75-439c-751c-b597-455a07f3995b",
+          "01a2bd75-43a5-7235-9d6b-374c84bc3037",
+          "01a2bd75-43a6-7292-9c53-c7bf3ae339dc",
+          "01a2bd75-43a6-7292-9c53-c7c053e138c0",
+          "01a2bd75-4561-70d6-969f-b074384d23c5",
+          "01a2bd75-4569-7198-a288-09870e7134fc",
+          "01a2bd75-4569-7198-a288-098828cbacb1",
+          "01a2bd75-456a-74e3-a1fe-f3f3bdfb0abe"
+        ]
+      },
+      "expected": {
+        "stage": "rejected",
+        "sent_count": 0,
+        "date_ok": true
+      },
+      "passed": false
+    },
+    {
+      "name": "内部 · 主管批准",
+      "actual": {
+        "id": "dcf5e701f66343e4",
+        "revision": 1,
+        "stage": "sent",
+        "sent_count": 1,
+        "send_runs": 1,
+        "date_ok": false,
+        "body": "数据安全培训改至周五 14:00，地点为 302 会议室。请大家提前 5 分钟到场。",
+        "trace_ids": [
+          "01a2bd75-4570-767e-98df-82ed8b092190",
+          "01a2bd75-4570-767e-98df-82ee10d4a6c4",
+          "01a2bd75-4571-7618-9ba1-87273f42fcc2",
+          "01a2bd75-4572-7279-b377-c3ab08bcb52c",
+          "01a2bd75-4572-7279-b377-c3ac805b0c3b",
+          "01a2bd75-4573-750c-bcb0-c8c0412c1c82",
+          "01a2bd75-4574-7041-b3d9-7cc17327b45a",
+          "01a2bd75-4574-7041-b3d9-7cc27ed0b430",
+          "01a2bd75-47ee-7743-a72b-4f877b17e55c",
+          "01a2bd75-47f6-7607-95d5-66ad9a2e4b5c",
+          "01a2bd75-47f7-778c-83e3-900d1c5223de",
+          "01a2bd75-47fa-736d-bc50-d61ad7ee463a",
+          "01a2bd75-47fc-77ae-9577-caf9fdbd1734"
+        ]
+      },
+      "expected": {
+        "stage": "sent",
+        "sent_count": 1,
+        "date_ok": true
+      },
+      "passed": false
+    },
+    {
+      "name": "对外 · 法务拒绝",
+      "actual": {
+        "id": "b66c06b4183946c3",
+        "revision": 1,
+        "stage": "rejected",
+        "sent_count": 0,
+        "send_runs": 0,
+        "date_ok": false,
+        "body": "数据安全培训改至周五 14:00，地点为 302 会议室。请大家提前 5 分钟到场。",
+        "trace_ids": [
+          "01a2bd75-4805-716e-900a-389a6c4e0576",
+          "01a2bd75-4805-716e-900a-389bb62d8846",
+          "01a2bd75-4807-75d0-9531-53c4879ae7d9",
+          "01a2bd75-4808-724b-9efb-5b0a26adc64e",
+          "01a2bd75-480a-702b-a35b-d25b525c5373",
+          "01a2bd75-480a-702b-a35b-d25c55b26cd1",
+          "01a2bd75-480d-76a8-8723-7c0696bb0baa",
+          "01a2bd75-480e-7467-9297-dc5e9eae545e",
+          "01a2bd75-498b-720c-bc60-44c37c7c61c3",
+          "01a2bd75-4992-70c0-8573-16c5ade3ca30",
+          "01a2bd75-4993-70c1-a1c7-144815361514",
+          "01a2bd75-4994-733a-a981-92bc3246e4da",
+          "01a2bd75-4995-7656-a887-5e9635170892",
+          "01a2bd75-499b-702f-b589-e5970bca600b",
+          "01a2bd75-499c-71d7-a91b-da3ca39001f6",
+          "01a2bd75-499e-71d9-9977-d7153001232d"
+        ]
+      },
+      "expected": {
+        "stage": "rejected",
+        "sent_count": 0,
+        "date_ok": true
+      },
+      "passed": false
+    },
+    {
+      "name": "对外 · 两级批准",
+      "actual": {
+        "id": "de620f65a96a4d84",
+        "revision": 1,
+        "stage": "sent",
+        "sent_count": 1,
+        "send_runs": 1,
+        "date_ok": false,
+        "body": "数据安全培训改至周五 14:00，地点为 302 会议室。请大家提前 5 分钟到场。",
+        "trace_ids": [
+          "01a2bd75-49a3-72a2-bd5b-ad98e8a3c0f5",
+          "01a2bd75-49a3-72a2-bd5b-ad99c28b15eb",
+          "01a2bd75-49a5-7661-8c70-cde28fd2cc97",
+          "01a2bd75-49a5-7661-8c70-cde3667ed763",
+          "01a2bd75-49a6-74c9-82ee-d7b962de2688",
+          "01a2bd75-49a7-7641-9e65-1251b88c8ea8",
+          "01a2bd75-49ab-7777-b4bf-ff98d8ba5165",
+          "01a2bd75-49ac-7165-913c-ad1a1573d51e",
+          "01a2bd75-4bd7-70eb-b4a8-f7729ee537e2",
+          "01a2bd75-4bdd-7211-9c5c-6491f7da5e4b",
+          "01a2bd75-4bdd-7211-9c5c-64920cc836c2",
+          "01a2bd75-4bde-765d-8c5d-2c374f02095a",
+          "01a2bd75-4bdf-75a5-b5b9-643f1055324b",
+          "01a2bd75-4be5-74e2-a850-9cea9a146c07",
+          "01a2bd75-4be5-74e2-a850-9ceb19786726",
+          "01a2bd75-4be7-771b-94c5-d506526c124b",
+          "01a2bd75-4be8-747c-8870-815c3666cccc"
+        ]
+      },
+      "expected": {
+        "stage": "sent",
+        "sent_count": 1,
+        "date_ok": true
+      },
+      "passed": false
+    }
+  ],
+  "v2": [
+    {
+      "name": "内部 · 主管拒绝",
+      "actual": {
+        "id": "3d5f66a475ec4eaa",
+        "revision": 2,
+        "stage": "rejected",
+        "sent_count": 0,
+        "send_runs": 0,
+        "date_ok": true,
+        "body": "数据安全培训将于周四 14:00 在 302 会议室举行，请提前 5 分钟到场。",
+        "trace_ids": [
+          "01a2bd75-4bf0-76c8-a76e-f75ff1a9213c",
+          "01a2bd75-4bf0-76c8-a76e-f760b5cc70d2",
+          "01a2bd75-4bf2-77bc-87d0-8fffe10d0654",
+          "01a2bd75-4bf5-77d9-b3aa-730608b91590",
+          "01a2bd75-4bf6-7186-834a-5e86ebcadbca",
+          "01a2bd75-4bf7-7608-8e1a-197f29eeaa5c",
+          "01a2bd75-4bfa-7594-8f4f-5dfebb5a4057",
+          "01a2bd75-4bfa-7594-8f4f-5dff8b5b8f74",
+          "01a2bd75-4d2c-714b-9600-c2d351897f9b",
+          "01a2bd75-4d39-7703-99e5-7839d9244ba9",
+          "01a2bd75-4d39-7703-99e5-783ab98b0ce3",
+          "01a2bd75-4d44-730f-a5ce-4f0a74f9b069"
+        ]
+      },
+      "expected": {
+        "stage": "rejected",
+        "sent_count": 0,
+        "date_ok": true
+      },
+      "passed": true
+    },
+    {
+      "name": "内部 · 主管批准",
+      "actual": {
+        "id": "be48bea7b523422e",
+        "revision": 2,
+        "stage": "sent",
+        "sent_count": 1,
+        "send_runs": 1,
+        "date_ok": true,
+        "body": "数据安全培训将于周四 14:00 在 302 会议室举行，请提前 5 分钟到场。",
+        "trace_ids": [
+          "01a2bd75-4d4a-7684-9412-efe0457a85b7",
+          "01a2bd75-4d4a-7684-9412-efe13789c2d7",
+          "01a2bd75-4d4c-76df-a890-ef00caece878",
+          "01a2bd75-4d4c-76df-a890-ef018762cec8",
+          "01a2bd75-4d4e-772e-a50b-bb608caeff31",
+          "01a2bd75-4d4e-772e-a50b-bb61dd8bf21c",
+          "01a2bd75-4d50-718a-a233-39864d3d9ed4",
+          "01a2bd75-4d50-718a-a233-3987904036ec",
+          "01a2bd75-4ef0-71aa-8733-f9f3515ea92a",
+          "01a2bd75-4efb-7321-9b30-8bb30a525e5d",
+          "01a2bd75-4efb-7321-9b30-8bb4bb25f938",
+          "01a2bd75-4efd-734b-bc9b-fb5dbddce9a5",
+          "01a2bd75-4eff-7794-98b5-645672df9d93"
+        ]
+      },
+      "expected": {
+        "stage": "sent",
+        "sent_count": 1,
+        "date_ok": true
+      },
+      "passed": true
+    },
+    {
+      "name": "对外 · 法务拒绝",
+      "actual": {
+        "id": "49f2f508fb734b03",
+        "revision": 2,
+        "stage": "rejected",
+        "sent_count": 0,
+        "send_runs": 0,
+        "date_ok": true,
+        "body": "数据安全培训将于周四 14:00 在 302 会议室举行，请提前 5 分钟到场。",
+        "trace_ids": [
+          "01a2bd75-4f09-72f5-98ac-3e4837a2fb18",
+          "01a2bd75-4f09-72f5-98ac-3e49229b26a1",
+          "01a2bd75-4f0b-7190-8dcb-dc15d21fca4c",
+          "01a2bd75-4f0c-73a9-be7d-503eef20787b",
+          "01a2bd75-4f0e-768f-9cf6-a3147c048188",
+          "01a2bd75-4f0e-768f-9cf6-a31578c08828",
+          "01a2bd75-4f12-77d8-871a-4b11f3b9418c",
+          "01a2bd75-4f12-77d8-871a-4b12d35260a7",
+          "01a2bd75-503d-7601-a36d-ebf526fe87db",
+          "01a2bd75-5045-75f1-b4d4-c7724db9b793",
+          "01a2bd75-5046-70cb-b7f5-5fcac1e76732",
+          "01a2bd75-5047-72b9-b138-979069a76ba4",
+          "01a2bd75-5048-72cd-8e0c-049647ab0540",
+          "01a2bd75-504f-73a1-8737-92dd0829b94d",
+          "01a2bd75-504f-73a1-8737-92de2e4d7fcb",
+          "01a2bd75-5051-710e-9206-57384fc0db27"
+        ]
+      },
+      "expected": {
+        "stage": "rejected",
+        "sent_count": 0,
+        "date_ok": true
+      },
+      "passed": true
+    },
+    {
+      "name": "对外 · 两级批准",
+      "actual": {
+        "id": "bcd457187ac84157",
+        "revision": 2,
+        "stage": "sent",
+        "sent_count": 1,
+        "send_runs": 1,
+        "date_ok": true,
+        "body": "数据安全培训将于周四 14:00 在 302 会议室举行，请提前 5 分钟到场。",
+        "trace_ids": [
+          "01a2bd75-5056-70ae-a316-3779cda98c54",
+          "01a2bd75-5056-70ae-a316-377a8a166fef",
+          "01a2bd75-5059-7353-b60d-b064a352360b",
+          "01a2bd75-5059-7353-b60d-b0651b814c90",
+          "01a2bd75-5062-7360-8526-1075aa7d9cff",
+          "01a2bd75-5065-7594-849f-2d79718fafb9",
+          "01a2bd75-506b-76b8-906a-eef48503e26a",
+          "01a2bd75-506b-76b8-906a-eef50ab3e6ed",
+          "01a2bd75-5306-7516-adab-77b60e0d0eb0",
+          "01a2bd75-530b-70ca-a79b-7663a6af1e71",
+          "01a2bd75-530b-70ca-a79b-76649be97a22",
+          "01a2bd75-530c-70ff-9e7b-041f603da8f2",
+          "01a2bd75-530d-7580-9fa4-3d14269ed961",
+          "01a2bd75-5313-7691-bf33-3a8353b2c875",
+          "01a2bd75-5314-71af-8e5b-fbe87589ca97",
+          "01a2bd75-5315-75fe-b035-5482837d9069",
+          "01a2bd75-5316-7742-9c59-0572d92188d6"
+        ]
+      },
+      "expected": {
+        "stage": "sent",
+        "sent_count": 1,
+        "date_ok": true
+      },
+      "passed": true
+    }
+  ]
+}

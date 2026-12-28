@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>培训邮件 · 审批回归报告</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f6f7f5;color:#152e29;font:17px/1.5 "Helvetica Neue","PingFang SC",sans-serif}
+main{max-width:1130px;margin:auto;padding:36px 28px}header,section,footer{display:flex;align-items:center;justify-content:space-between;gap:20px}
+h1{margin:0;font-size:32px;letter-spacing:-1px}header span{font-size:16px;color:#58716a}section{align-items:stretch;margin:26px 0}
+article{flex:1;border-radius:15px;border:1px solid #cfddd7;background:white;padding:20px 23px}b{font-size:21px}strong{float:right;font-size:30px;line-height:1;color:#b54e32}
+article:last-child strong,.yes{color:#08745b}p{margin:14px 0 0;line-height:1.7}.no{color:#ac432e}mark{background:#fbe8ad;color:inherit;padding:1px 3px;border-radius:3px}
+div{background:#fff;border:1px solid #d5dfd9;border-radius:15px;overflow:auto}table{width:100%;border-collapse:collapse;min-width:700px}th,td{padding:14px 22px;text-align:center}td:first-child,th:first-child{text-align:left}th{background:#e9efeb;font-size:16px;color:#476059}td{border-top:1px solid #e0e7e4}
+footer{margin-top:19px;font-size:15px;color:#53685e}code{font-family:Menlo,monospace;font-size:15px}@media(max-width:760px){section,header{display:block}article{margin:15px 0}main{padding:15px}}
+</style><main>
+<header><h1>培训邮件 · 审批回归报告</h1><span>LangSmith SDK &nbsp; / &nbsp; 本地评估</span></header>
+<section>
+<article><strong>0 / 4</strong><b>V1　指定旧通知</b>
+<p>数据安全培训改至周五 14:00，地点为 302 会议室。请大家提前 5 分钟到场。</p></article>
+<article><strong>4 / 4</strong><b>V2　取最新版本</b>
+<p>数据安全培训将于周四 14:00 在 302 会议室举行，请提前 5 分钟到场。</p></article></section>
+<div><table><thead><tr><th>审批路径</th><th>V1 检查</th><th>V2 检查</th><th>V2 发送节点次数</th><th>V2 发件箱记录</th></tr></thead>
+<tbody><tr><td>内部 · 主管拒绝</td>
+<td class="no">时间或地点有误</td><td class="yes">通过</td>
+<td>0</td><td>0</td></tr><tr><td>内部 · 主管批准</td>
+<td class="no">时间或地点有误</td><td class="yes">通过</td>
+<td>1</td><td>1</td></tr><tr><td>对外 · 法务拒绝</td>
+<td class="no">时间或地点有误</td><td class="yes">通过</td>
+<td>0</td><td>0</td></tr><tr><td>对外 · 两级批准</td>
+<td class="no">时间或地点有误</td><td class="yes">通过</td>
+<td>1</td><td>1</td></tr></tbody></table></div>
+<footer>核对星期、时间、会议室、审批终态及发件箱记录。每个案例只运行一次。<code>upload_results=False</code></footer>
+</main></html>

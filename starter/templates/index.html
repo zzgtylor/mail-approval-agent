@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>邮件审批 Agent</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2300745a'/%3E%3Cpath d='M5 8h22v16H5z M5 8l11 10L27 8' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #142b27;
+  --muted: #5e6c68;
+  --paper: #fffefb;
+  --line: #dedfd7;
+  --green: #00745a;
+  --mint: #e6f4ec;
+  --amber: #965209;
+  --red: #a5322a;
+  font: 16px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  color: var(--ink);
+  background: #f5f4ee;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body, h1, h2, p, ol { margin: 0 }
+button, textarea { color: inherit; font: inherit }
+button, summary { cursor: pointer; -webkit-tap-highlight-color: transparent }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; background: none; white-space: nowrap }
+button:disabled { cursor: default }
+button:focus-visible, summary:focus-visible { outline: 3px solid #169278; outline-offset: 3px }
+svg { width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none }
+main { width: min(1100px,93%); margin: 0 auto; padding: clamp(20px,4.5vh,48px) 0 20px }
+header, .row, footer, .tools { display: flex; align-items: center; justify-content: space-between; gap: 14px }
+h1, h2, .inline, .state, summary { display: flex; align-items: center; gap: 10px }
+h1 { font-size: 28px; line-height: 1.2; font-weight: 680; letter-spacing: -.6px; gap: 14px }
+h2 { font-size: 20px; letter-spacing: -.2px; font-weight: 650 }
+h2 svg { color: var(--green); width: 23px; height: 23px }
+.logo { display: grid; place-items: center; width: 46px; height: 46px; background: var(--green); color: #fff; border-radius: 14px }
+.logo svg { width: 30px; height: 30px; stroke-width: 1.55 }
+#audience { display: flex; gap: 4px; padding: 4px; border-radius: 13px; background: #e8e9e1 }
+#audience button { height: 39px; font-weight: 550; padding: 0 19px; border-radius: 10px; color: var(--muted) }
+#audience [aria-pressed=true] { background: var(--paper); color: var(--green); box-shadow: 0 1px 4px #1739321c; font-weight: 650 }
+#audience button:enabled:hover { color: var(--green) }
+.board { display: grid; grid-template-columns: minmax(0,1.86fr) minmax(310px,1fr); gap: 21px; margin-top: 25px }
+article, aside, footer { border-radius: 20px; border: 1px solid var(--line); background: var(--paper); box-shadow: 0 2px 3px #282d1d04, 0 6px 18px #282d1d03 }
+article { padding: 23px 29px 18px; display: flex; flex-direction: column; min-height: clamp(490px,61.6vh,630px); min-width: 0 }
+.state { font-size: 15px; font-weight: 600; gap: 6px; border-radius: 30px; background: #eff0eb; color: var(--muted); padding: 6px 13px }
+.state svg, .meta svg { height: 17px; width: 17px }
+[data-tone=waiting] { color: var(--amber); background: #fff0d1 }
+[data-tone=done] { color: var(--green); background: var(--mint) }
+[data-tone=rejected] { color: var(--red); background: #fcebe7 }
+.fields { margin-top: 12px }
+.field { display: grid; grid-template-columns: 78px 1fr; align-items: baseline; min-height: 52px; padding: 12px 0; border-bottom: 1px solid #e8e9e3 }
+.label, .meta, .tools { color: var(--muted); font-size: 15px }
+#to, #subject, #notice, code { overflow-wrap: anywhere }
+#to { font-size: 18px; font-weight: 500 }
+#subject { font-size: 20px; font-weight: 650 }
+textarea { min-height: 222px; width: 100%; padding: 0 4px; margin: 18px -4px 12px; background: transparent; border: none; resize: none; flex: 1; font-size: 18px; line-height: 1.73; outline: none; caret-color: var(--green) }
+textarea:not(:read-only):focus { background: #fbfcf8; box-shadow: 0 0 0 7px #fbfcf8,0 0 0 8px #abd1bd; border-radius: 2px }
+.meta { padding-top: 14px; border-top: 1px solid #e8e9e3; gap: 8px }
+.meta .inline { gap: 6px }
+#model { font: 14px ui-monospace,Menlo,monospace; text-align: right }
+#empty { color: var(--muted); display: grid; justify-items: center; align-content: center; gap: 12px; flex: 1; min-height: 158px }
+#empty svg { color: #7c9f90; width: 61px; height: 61px; stroke-width: .95 }
+aside { display: flex; flex-direction: column; overflow: hidden }
+.source, .progress { padding: 24px 26px }
+.source { background: #edf4eb; border-bottom: 1px solid #dbe5d9; min-height: 174px }
+#revision { color: var(--green); font-size: 15px; font-weight: 650; letter-spacing: .5px }
+#notice { margin-top: 13px; font-size: 18px; line-height: 1.75; color: #29483e; white-space: pre-wrap; text-wrap: balance }
+.progress { flex: 1 }
+ol { list-style: none; padding: 0; margin-top: 18px; display: grid; gap: 19px }
+li { display: flex; position: relative; gap: 13px; align-items: center; min-height: 32px; font-size: 17px; color: var(--muted) }
+li:not(:last-child)::before { content: ""; position: absolute; top: calc(50% + 17px); left: 14px; width: 2px; height: 17px; background: var(--line) }
+.dot { display: grid; place-items: center; border-radius: 50%; width: 30px; height: 30px; font-size: 15px; background: #eeefe9; color: var(--muted); flex: none; font-variant-numeric: tabular-nums }
+.dot svg { width: 18px; height: 18px; stroke-width: 2.6 }
+.done, .waiting, .rejected { color: var(--ink); font-weight: 580 }
+.done .dot { background: var(--green); color: #fff }
+.done:not(:last-child)::before { background: #8ebaaa }
+.waiting { color: var(--amber) }
+.waiting .dot { background: #fff0d1; color: var(--amber) }
+.rejected, .rejected .dot { color: var(--red) }
+.rejected .dot { background: #fcebe7 }
+footer { margin-top: 20px; min-height: 92px; padding: 19px 26px }
+.outbox { gap: 10px; font-size: 17px; font-weight: 550 }
+.outbox svg { width: 25px; height: 25px; color: var(--green) }
+#count { font-size: 26px; line-height: 1; color: var(--green); margin-right: -6px; font-weight: 700; font-variant-numeric: tabular-nums }
+.small { color: var(--muted); font-size: 14px; font-weight: 450; line-height: 1.5 }
+.outbox .small { border-left: 1px solid var(--line); padding-left: 17px; margin-left: 7px }
+.actions { gap: 12px }
+.actions button { min-height: 50px; padding: 0 24px; background: var(--green); font-size: 17px; font-weight: 600; color: white; border-radius: 12px }
+.actions button:enabled:hover { background: #005f49 }
+.actions button:disabled { opacity: .65 }
+.actions #reject { border: 1px solid #ddded8; color: var(--red); background: var(--paper) }
+.actions #reject:enabled:hover { background: #fff2ed }
+#error { color: var(--red); background: #fff1ec; border: 1px solid #eac8bb; padding: 12px 18px; border-radius: 12px; margin: 14px 0 0; overflow-wrap: anywhere }
+.tools { margin: 16px 6px 0; align-items: flex-start; font-size: 14px }
+details { flex: 1; min-width: 0 }
+summary { width: max-content; list-style: none; gap: 7px }
+summary::-webkit-details-marker { display: none }
+summary svg { width: 17px; height: 17px }
+details[open] summary svg:last-of-type { transform: rotate(180deg) }
+#records { max-width: 600px; margin-top: 12px; font-size: 14px }
+#records .row { padding: 6px 0; border-bottom: 1px solid var(--line) }
+#records span { white-space: nowrap; font-variant-numeric: tabular-nums }
+#task { overflow-wrap: anywhere; text-align: right }
+@media (max-width: 940px) {
+  .board { gap: 14px; grid-template-columns: minmax(0,1.65fr) minmax(270px,1fr) }
+  article, .source, .progress, footer { padding: 20px }
+  .outbox { display: grid; grid-template-columns: auto auto auto auto; gap: 6px }
+  .outbox .small { grid-column: 1 / -1; border: 0; margin: 0; padding: 0 }
+  .actions button { padding: 0 17px }
+}
+@media (max-width: 740px) {
+  main { width: min(94%,570px); padding-top: 19px }
+  header, footer, .tools { flex-direction: column }
+  h1 { font-size: 24px }
+  .logo { height: 39px; width: 39px; border-radius: 12px }
+  #audience, .actions { width: 100% }
+  button { flex: 1 }
+  .actions #reject { flex: none }
+  .board { grid-template-columns: minmax(0,1fr); margin-top: 15px }
+  article, .source, .progress, footer { padding: 17px }
+  article { min-height: 365px }
+  h2, #subject { font-size: 18px }
+  #to, textarea, #notice { font-size: 16px }
+  .field { grid-template-columns: 62px 1fr; padding: 10px 0; min-height: 44px }
+  #model, .meta, .state { font-size: 13px }
+  .source { min-height: 0 }
+  ol { margin-top: 13px }
+  footer { position: sticky; bottom: 0; padding: 12px; margin-top: 14px; gap: 9px; box-shadow: 0 -4px 12px #253a3210 }
+  .outbox { display: flex; justify-content: space-between; gap: 7px; font-size: 15px }
+  .outbox .small { font-size: 12px; margin-left: 7px }
+  .outbox svg { width: 19px }
+  #count { font-size: 21px; margin-right: -4px }
+  .actions button { font-size: 16px; min-height: 45px; padding: 0 13px }
+  .tools { gap: 9px }
+  details { width: 100% }
+  #task { text-align: left }
+}
+@media (max-width: 380px) {
+  .outbox { flex-wrap: wrap; justify-content: center }
+  .outbox svg { display: none }
+  .actions button { gap: 5px; padding: 0 10px }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="display:none" aria-hidden="true">
+  <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 7 6a3 3 0 0 0 4 0l7-6"/></symbol>
+  <symbol id="pen" viewBox="0 0 24 24"><path d="M12 4H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13a2 2 0 0 0 2-2v-7M9 15l1-4 8-8a2.2 2.2 0 0 1 3 3l-8 8-4 1Zm7-10 3 3"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Zm0 0v6h6M8 12h8m-8 5h5"/></symbol>
+  <symbol id="steps" viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v6a3 3 0 0 0 3 3h6m-3-12h7m-4-3 4 3-4 3"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="box" viewBox="0 0 24 24"><path d="M3 12 6 4h12l3 8v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Zm0 0h5l2 3h4l2-3h5"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="traceIcon" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+</svg>
+<main>
+  <header>
+    <h1><span class="logo"><svg aria-hidden="true"><use href="#mail"/></svg></span>邮件审批 Agent</h1>
+    <div id="audience" role="group" aria-label="选择案例">
+      <button data-value="internal" aria-pressed="true">内部通知</button>
+      <button data-value="external" aria-pressed="false">对外通知</button>
+    </div>
+  </header>
+  <div class="board">
+    <article>
+      <div class="row">
+        <h2><svg aria-hidden="true"><use href="#pen"/></svg>邮件草稿</h2>
+        <div class="state" role="status"><svg aria-hidden="true"><use id="stateIcon" href="#clock"/></svg><span id="stage">待起草</span></div>
+      </div>
+      <div class="fields">
+        <div class="field"><span class="label">收件人</span><span id="to">—</span></div>
+        <div class="field"><span class="label">主题</span><span id="subject">—</span></div>
+      </div>
+      <div id="empty"><svg aria-hidden="true"><use href="#mail"/></svg><span>选择通知类型，生成邮件草稿</span></div>
+      <textarea id="body" aria-label="邮件正文" spellcheck="false" maxlength="2000" hidden></textarea>
+      <div class="row meta" id="meta" hidden>
+        <span class="inline"><svg aria-hidden="true"><use id="editIcon" href="#pen"/></svg><span id="editable"></span></span>
+        <code id="model"></code>
+      </div>
+    </article>
+    <aside>
+      <section class="source">
+        <div class="row">
+          <h2><svg aria-hidden="true"><use href="#file"/></svg>原始通知</h2>
+          <span id="revision"></span>
+        </div>
+        <p id="notice">生成草稿后，这里会显示起草依据。</p>
+      </section>
+      <section class="progress">
+        <h2><svg aria-hidden="true"><use href="#steps"/></svg>审批进度</h2>
+        <ol id="history"></ol>
+      </section>
+    </aside>
+  </div>
+  <div id="error" role="alert" hidden></div>
+  <footer>
+    <div class="inline outbox" aria-live="polite">
+      <svg aria-hidden="true"><use href="#box"/></svg>本次发件箱<strong id="count">0</strong>封
+      <span class="small">仅本地模拟，不发真实邮件</span>
+    </div>
+    <div class="inline actions">
+      <button id="start">生成草稿<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      <button id="reject" hidden><svg aria-hidden="true"><use href="#close"/></svg>拒绝</button>
+      <button id="approve" hidden><svg aria-hidden="true"><use href="#check"/></svg><span id="approveText"></span></button>
+      <button id="reset" hidden>新建案例<svg aria-hidden="true"><use href="#arrow"/></svg></button>
+    </div>
+  </footer>
+  <div class="tools" id="tools" hidden>
+    <details id="trace">
+      <summary><svg aria-hidden="true"><use href="#traceIcon"/></svg>LangSmith SDK 本地记录<svg aria-hidden="true"><use href="#chevron"/></svg></summary>
+      <div id="records"></div>
+    </details>
+    <span id="task"></span>
+  </div>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const cases = document.querySelectorAll('#audience button')
+const stages = {
+  initial: ['待起草', '', 'clock'],
+  manager: ['待主管审批', 'waiting', 'clock'],
+  legal: ['待法务审批', 'waiting', 'clock'],
+  sent: ['已模拟发送', 'done', 'check'],
+  rejected: ['已拒绝', 'rejected', 'close']
+}
+let current = null
+let audience = 'internal'
+let busy = false
+const key = 'mail-approval.current'
+
+function saveId(id) {
+  try {
+    if (id) localStorage.setItem(key, id)
+    else localStorage.removeItem(key)
+  } catch {}
+}
+
+function step(text, state = '') {
+  const row = document.createElement('li')
+  row.className = state
+  const marker = document.createElement('span')
+  marker.className = 'dot'
+  marker.setAttribute('aria-hidden', 'true')
+  if (state) {
+    const icon = document.querySelector('.state svg').cloneNode(true)
+    icon.firstElementChild.removeAttribute('id')
+    icon.firstElementChild.setAttribute('href', { done: '#check', waiting: '#clock', rejected: '#close' }[state])
+    marker.append(icon)
+  } else marker.textContent = $('history').children.length + 1
+  row.append(marker, document.createTextNode(text))
+  $('history').append(row)
+}
+
+function renderProgress(stage) {
+  $('history').replaceChildren()
+  for (const event of current?.history || []) step(event, event.includes('拒绝') ? 'rejected' : 'done')
+  if (stage === 'rejected' || stage === 'sent') return
+  if (stage !== 'legal') step('主管审批', stage === 'manager' ? 'waiting' : '')
+  if (audience === 'external') step('法务审批', stage === 'legal' ? 'waiting' : '')
+  step('模拟发送')
+}
+
+function render() {
+  const stage = current?.stage || 'initial'
+  const [label, tone, icon] = stages[stage]
+  const pending = tone === 'waiting'
+  for (const button of cases) {
+    button.setAttribute('aria-pressed', button.dataset.value === audience)
+    button.disabled = busy || !!current
+  }
+  $('stage').textContent = label
+  $('stage').parentElement.dataset.tone = tone
+  $('stateIcon').setAttribute('href', '#' + icon)
+  $('to').textContent = current?.to || '—'
+  $('subject').textContent = current?.subject || '—'
+  $('notice').textContent = current?.notice || '生成草稿后，这里会显示起草依据。'
+  $('revision').textContent = current?.revision == null ? '' : 'V' + current.revision
+  $('body').hidden = $('meta').hidden = $('tools').hidden = !current
+  $('body').value = current?.body || ''
+  $('body').readOnly = stage !== 'manager'
+  $('empty').hidden = !!current
+  $('editable').textContent = stage === 'manager' ? '正文可直接编辑' : '正文已锁定'
+  $('editIcon').setAttribute('href', stage === 'manager' ? '#pen' : '#file')
+  $('model').textContent = current?.model || ''
+  $('count').textContent = current?.sent_count ?? 0
+  $('start').hidden = !!current
+  $('approve').hidden = $('reject').hidden = !pending
+  $('approveText').textContent = stage === 'manager' && audience === 'external' ? '批准并转法务' : '批准并模拟发送'
+  $('reset').hidden = !current || pending
+  renderProgress(stage)
+  $('task').textContent = current ? '任务 ' + current.id : ''
+  $('records').replaceChildren()
+  $('trace').hidden = !current?.traces?.length
+  for (const { name, ms } of current?.traces || []) {
+    const row = document.createElement('div')
+    row.className = 'row'
+    const label = document.createElement('code')
+    label.textContent = name
+    const time = document.createElement('span')
+    time.textContent = ms.toFixed(2) + ' ms'
+    row.append(label, time)
+    $('records').append(row)
+  }
+}
+
+async function request(path, data) {
+  if (busy) return
+  busy = true
+  $('error').hidden = true
+  const controls = document.querySelectorAll('button')
+  for (const button of controls) button.disabled = true
+  $('body').readOnly = true
+  if (!current) $('stage').textContent = data ? '正在起草…' : '正在恢复…'
+  else $('stage').textContent = '正在提交…'
+  try {
+    const response = await fetch(path, data ? {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    } : { cache: 'no-store' })
+    const result = await response.json()
+    if (!response.ok || result.error) {
+      if (!data && response.status === 404) saveId(null)
+      throw new Error(result.error || '请求失败，请重试')
+    }
+    if (!result.id || !['manager', 'legal', 'sent', 'rejected'].includes(result.stage)) throw new Error('未获取有效任务，请刷新重试')
+    current = result
+    audience = current.audience
+    saveId(current.id)
+    render()
+  } catch (error) {
+    $('error').textContent = error.message
+    $('error').hidden = false
+    $('stage').textContent = stages[current?.stage || 'initial'][0]
+    $('body').readOnly = current?.stage !== 'manager'
+  } finally {
+    busy = false
+    for (const button of controls) button.disabled = false
+    for (const button of cases) button.disabled = !!current
+  }
+}
+
+for (const button of cases) button.onclick = () => {
+  audience = button.dataset.value
+  render()
+}
+$('start').onclick = () => request('/api/start', { audience })
+for (const decision of ['approve', 'reject']) {
+  $(decision).onclick = () => request('/api/decide', {
+    id: current.id, stage: current.stage, decision, body: $('body').value
+  })
+}
+$('reset').onclick = () => {
+  current = null
+  saveId(null)
+  $('trace').open = false
+  $('error').hidden = true
+  render()
+}
+render()
+let saved
+try { saved = localStorage.getItem(key) } catch {}
+if (saved && /^[a-zA-Z0-9_-]+$/.test(saved)) request('/api/task/' + encodeURIComponent(saved))
+</script>
+</body>
+</html>
